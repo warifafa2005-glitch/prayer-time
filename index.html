@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Prayer Times — London</title>
+  <title>Prayer Times — Dunton Green</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -18,7 +18,7 @@
       flex-direction: column;
       -webkit-justify-content: space-between;
       justify-content: space-between;
-      padding: 4vh 5vw;
+      padding: 3.5vh 5vw;
       overflow: hidden;
     }
     header {
@@ -29,60 +29,74 @@
       -webkit-align-items: center;
       align-items: center;
       border-bottom: 2px solid #125440;
-      padding-bottom: 3vh;
+      padding-bottom: 2.5vh;
     }
     .location {
-      font-size: 2.6rem;
+      font-size: 2.5rem;
       font-weight: bold;
       color: #50c878;
     }
     .dates {
-      font-size: 1.4rem;
+      font-size: 1.35rem;
       color: #a7d7c5;
-      margin-top: 8px;
+      margin-top: 6px;
     }
     .clock-box {
       text-align: right;
     }
     #clock {
-      font-size: 4.5rem;
+      font-size: 4.3rem;
       font-weight: bold;
       color: #ecfdf5;
       line-height: 1;
     }
     #countdown {
-      font-size: 1.4rem;
+      font-size: 1.35rem;
       color: #50c878;
-      margin-top: 8px;
+      margin-top: 6px;
     }
-    .prayers-grid {
+    /* 3 on top, 3 on bottom (2 rows of 3 cards) */
+    .prayers-container {
+      margin: auto 0;
+      width: 100%;
+    }
+    .prayers-row {
       display: -webkit-flex;
       display: flex;
       -webkit-justify-content: space-between;
       justify-content: space-between;
-      margin: auto 0;
+      margin-bottom: 2.5vh;
+    }
+    .prayers-row:last-child {
+      margin-bottom: 0;
     }
     .prayer-card {
       -webkit-flex: 1;
       flex: 1;
-      margin: 0 0.8vw;
+      margin: 0 1vw;
       background: #072b20;
       border: 3px solid #125440;
       border-radius: 18px;
-      padding: 5vh 1vw;
+      padding: 3.2vh 1.5vw;
       text-align: center;
+    }
+    .prayer-card:first-child {
+      margin-left: 0;
+    }
+    .prayer-card:last-child {
+      margin-right: 0;
     }
     .prayer-card.next {
       background: #0d4a38;
       border-color: #10b981;
       box-shadow: 0 0 28px rgba(16, 185, 129, 0.35);
-      -webkit-transform: scale(1.04);
-      transform: scale(1.04);
+      -webkit-transform: scale(1.03);
+      transform: scale(1.03);
     }
     .prayer-name {
-      font-size: 1.8rem;
+      font-size: 1.75rem;
       color: #9ed4c0;
-      margin-bottom: 2vh;
+      margin-bottom: 1.2vh;
       text-transform: uppercase;
       letter-spacing: 1px;
     }
@@ -91,17 +105,18 @@
       font-weight: bold;
     }
     .prayer-time {
-      font-size: 3.3rem;
+      font-size: 3.8rem;
       font-weight: bold;
       color: #34d399;
+      line-height: 1.1;
     }
     .prayer-card.next .prayer-time {
       color: #f3d27a;
     }
     .next-badge {
       display: inline-block;
-      margin-top: 1.5vh;
-      padding: 4px 14px;
+      margin-top: 1.2vh;
+      padding: 4px 16px;
       background: #10b981;
       color: #031711;
       font-weight: bold;
@@ -149,7 +164,7 @@
 
   <header>
     <div>
-      <div class="location">London, United Kingdom</div>
+      <div class="location">Dunton Green, United Kingdom</div>
       <div class="dates" id="date-display">Loading date...</div>
     </div>
     <div class="clock-box">
@@ -158,36 +173,43 @@
     </div>
   </header>
 
-  <main class="prayers-grid">
-    <div class="prayer-card" id="card-Fajr">
-      <div class="prayer-name">Fajr</div>
-      <div class="prayer-time" id="Fajr">--:--</div>
-      <div class="next-badge">NEXT</div>
+  <main class="prayers-container">
+    <!-- Top Row: 3 Boxes -->
+    <div class="prayers-row">
+      <div class="prayer-card" id="card-Fajr">
+        <div class="prayer-name">Fajr</div>
+        <div class="prayer-time" id="Fajr">--:--</div>
+        <div class="next-badge">NEXT</div>
+      </div>
+      <div class="prayer-card" id="card-Sunrise">
+        <div class="prayer-name">Sunrise</div>
+        <div class="prayer-time" id="Sunrise">--:--</div>
+        <div class="next-badge">NEXT</div>
+      </div>
+      <div class="prayer-card" id="card-Dhuhr">
+        <div class="prayer-name">Dhuhr</div>
+        <div class="prayer-time" id="Dhuhr">--:--</div>
+        <div class="next-badge">NEXT</div>
+      </div>
     </div>
-    <div class="prayer-card" id="card-Sunrise">
-      <div class="prayer-name">Sunrise</div>
-      <div class="prayer-time" id="Sunrise">--:--</div>
-      <div class="next-badge">NEXT</div>
-    </div>
-    <div class="prayer-card" id="card-Dhuhr">
-      <div class="prayer-name">Dhuhr</div>
-      <div class="prayer-time" id="Dhuhr">--:--</div>
-      <div class="next-badge">NEXT</div>
-    </div>
-    <div class="prayer-card" id="card-Asr">
-      <div class="prayer-name">Asr</div>
-      <div class="prayer-time" id="Asr">--:--</div>
-      <div class="next-badge">NEXT</div>
-    </div>
-    <div class="prayer-card" id="card-Maghrib">
-      <div class="prayer-name">Maghrib</div>
-      <div class="prayer-time" id="Maghrib">--:--</div>
-      <div class="next-badge">NEXT</div>
-    </div>
-    <div class="prayer-card" id="card-Isha">
-      <div class="prayer-name">Isha</div>
-      <div class="prayer-time" id="Isha">--:--</div>
-      <div class="next-badge">NEXT</div>
+
+    <!-- Bottom Row: 3 Boxes -->
+    <div class="prayers-row">
+      <div class="prayer-card" id="card-Asr">
+        <div class="prayer-name">Asr</div>
+        <div class="prayer-time" id="Asr">--:--</div>
+        <div class="next-badge">NEXT</div>
+      </div>
+      <div class="prayer-card" id="card-Maghrib">
+        <div class="prayer-name">Maghrib</div>
+        <div class="prayer-time" id="Maghrib">--:--</div>
+        <div class="next-badge">NEXT</div>
+      </div>
+      <div class="prayer-card" id="card-Isha">
+        <div class="prayer-name">Isha</div>
+        <div class="prayer-time" id="Isha">--:--</div>
+        <div class="next-badge">NEXT</div>
+      </div>
     </div>
   </main>
 
@@ -357,11 +379,10 @@
     }
 
     function loadPrayerTimes() {
-      var directUrl = "https://api.aladhan.com/v1/timingsByCity?city=London&country=United%20Kingdom&method=3";
+      var directUrl = "https://api.aladhan.com/v1/timingsByCity?city=Dunton%20Green&country=United%20Kingdom&method=15";
       var proxyUrl = "https://api.allorigins.win/raw?url=" + encodeURIComponent(directUrl);
 
       requestJson(directUrl, applyApiData, function() {
-        // Fallback through CORS/SSL proxy if TV blocks api.aladhan.com certificate
         requestJson(proxyUrl, applyApiData, function() {
           if (!hasLoadedOnce) setFallbackDate();
         });
