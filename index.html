@@ -18,8 +18,17 @@
       flex-direction: column;
       -webkit-justify-content: space-between;
       justify-content: space-between;
-      padding: 3.5vh 5vw;
+      padding: 2.5vh 4.5vw;
       overflow: hidden;
+    }
+    .top-credit {
+      text-align: center;
+      font-size: 1rem;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #f3d27a;
+      margin-bottom: 1vh;
     }
     header {
       display: -webkit-flex;
@@ -29,33 +38,34 @@
       -webkit-align-items: center;
       align-items: center;
       border-bottom: 2px solid #125440;
-      padding-bottom: 2.5vh;
+      padding-bottom: 2vh;
     }
     .location {
-      font-size: 2.5rem;
+      font-size: 2.3rem;
       font-weight: bold;
       color: #50c878;
     }
     .dates {
-      font-size: 1.35rem;
+      font-size: 1.25rem;
       color: #a7d7c5;
-      margin-top: 6px;
+      margin-top: 4px;
     }
     .clock-box {
       text-align: right;
     }
     #clock {
-      font-size: 4.3rem;
+      font-size: 4rem;
       font-weight: bold;
       color: #ecfdf5;
       line-height: 1;
     }
     #countdown {
-      font-size: 1.35rem;
+      font-size: 1.25rem;
       color: #50c878;
-      margin-top: 6px;
+      margin-top: 4px;
     }
-    /* 3 on top, 3 on bottom (2 rows of 3 cards) */
+
+    /* 2x3 Prayer Grid */
     .prayers-container {
       margin: auto 0;
       width: 100%;
@@ -65,7 +75,7 @@
       display: flex;
       -webkit-justify-content: space-between;
       justify-content: space-between;
-      margin-bottom: 2.5vh;
+      margin-bottom: 2vh;
     }
     .prayers-row:last-child {
       margin-bottom: 0;
@@ -73,30 +83,26 @@
     .prayer-card {
       -webkit-flex: 1;
       flex: 1;
-      margin: 0 1vw;
+      margin: 0 0.8vw;
       background: #072b20;
       border: 3px solid #125440;
-      border-radius: 18px;
-      padding: 3.2vh 1.5vw;
+      border-radius: 16px;
+      padding: 2.4vh 1vw;
       text-align: center;
     }
-    .prayer-card:first-child {
-      margin-left: 0;
-    }
-    .prayer-card:last-child {
-      margin-right: 0;
-    }
+    .prayer-card:first-child { margin-left: 0; }
+    .prayer-card:last-child { margin-right: 0; }
     .prayer-card.next {
       background: #0d4a38;
       border-color: #10b981;
-      box-shadow: 0 0 28px rgba(16, 185, 129, 0.35);
+      box-shadow: 0 0 24px rgba(16, 185, 129, 0.35);
       -webkit-transform: scale(1.03);
       transform: scale(1.03);
     }
     .prayer-name {
-      font-size: 1.75rem;
+      font-size: 1.55rem;
       color: #9ed4c0;
-      margin-bottom: 1.2vh;
+      margin-bottom: 0.8vh;
       text-transform: uppercase;
       letter-spacing: 1px;
     }
@@ -105,28 +111,75 @@
       font-weight: bold;
     }
     .prayer-time {
-      font-size: 3.8rem;
+      font-size: 3.3rem;
       font-weight: bold;
       color: #34d399;
-      line-height: 1.1;
+      line-height: 1.05;
     }
     .prayer-card.next .prayer-time {
       color: #f3d27a;
     }
     .next-badge {
       display: inline-block;
-      margin-top: 1.2vh;
-      padding: 4px 16px;
+      margin-top: 0.8vh;
+      padding: 3px 14px;
       background: #10b981;
       color: #031711;
       font-weight: bold;
-      font-size: 0.95rem;
+      font-size: 0.85rem;
       border-radius: 20px;
       visibility: hidden;
     }
     .prayer-card.next .next-badge {
       visibility: visible;
     }
+
+    /* Morning & Evening Adhkar Box */
+    .adhkar-box {
+      border-radius: 16px;
+      padding: 1.8vh 2vw;
+      margin-bottom: 1.5vh;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      -webkit-align-items: center;
+      align-items: center;
+      border: 3px solid #10b981;
+      background: #0f5c44; /* Green during the day */
+    }
+    .adhkar-box.night-mode {
+      background: #051b14; /* Darker shade at night */
+      border-color: #125440;
+    }
+    .adhkar-title {
+      font-size: 1.65rem;
+      font-weight: bold;
+      color: #ecfdf5;
+    }
+    .adhkar-sub {
+      font-size: 1rem;
+      color: #a7d7c5;
+      margin-top: 3px;
+    }
+    .adhkar-controls {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+    }
+
+    /* Hidden YouTube Audio Container */
+    #yt-adhkar-frame {
+      position: fixed;
+      width: 1px;
+      height: 1px;
+      left: -9999px;
+      top: -9999px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
     footer {
       display: -webkit-flex;
       display: flex;
@@ -135,18 +188,18 @@
       -webkit-align-items: center;
       align-items: center;
       color: #6ea892;
-      font-size: 1.1rem;
+      font-size: 1rem;
       border-top: 2px solid #125440;
-      padding-top: 2vh;
+      padding-top: 1.5vh;
     }
     button.tv-btn {
       background: #10b981;
       color: #031711;
       border: 3px solid transparent;
       border-radius: 10px;
-      padding: 10px 20px;
+      padding: 9px 18px;
       margin-left: 10px;
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: bold;
       cursor: pointer;
     }
@@ -162,6 +215,8 @@
 </head>
 <body>
 
+  <div class="top-credit">Made by Wareef Afa</div>
+
   <header>
     <div>
       <div class="location">Dunton Green, United Kingdom</div>
@@ -174,7 +229,6 @@
   </header>
 
   <main class="prayers-container">
-    <!-- Top Row: 3 Boxes -->
     <div class="prayers-row">
       <div class="prayer-card" id="card-Fajr">
         <div class="prayer-name">Fajr</div>
@@ -193,7 +247,6 @@
       </div>
     </div>
 
-    <!-- Bottom Row: 3 Boxes -->
     <div class="prayers-row">
       <div class="prayer-card" id="card-Asr">
         <div class="prayer-name">Asr</div>
@@ -213,6 +266,20 @@
     </div>
   </main>
 
+  <!-- Al-Adhkar Box (Green during day, darker at night) -->
+  <section class="adhkar-box" id="adhkar-box">
+    <div>
+      <div class="adhkar-title">Morning and Evening Adhkar</div>
+      <div class="adhkar-sub" id="adhkar-status">Ready to play — Select Morning or Evening Adhkar</div>
+    </div>
+    <div class="adhkar-controls">
+      <button class="tv-btn" id="morning-adhkar-btn" onclick="toggleAdhkar('morning')">Play Morning Adhkar</button>
+      <button class="tv-btn" id="evening-adhkar-btn" onclick="toggleAdhkar('evening')">Play Evening Adhkar</button>
+    </div>
+  </section>
+
+  <div id="yt-adhkar-frame"></div>
+
   <footer>
     <span id="audio-status">Auto-Adhan Ready (Press any remote button once if TV mutes it)</span>
     <div>
@@ -227,10 +294,14 @@
   <script>
     var PRAYER_LIST = ["Fajr", "Sunrise", "Dhuhr", "Asr", "Maghrib", "Isha"];
     var ADHAN_PRAYERS = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"];
+    var MORNING_YT_ID = "_zZmKMac8wE";
+    var EVENING_YT_ID = "fQUbhEHetks";
+
     var todayTimings = {};
     var lastPlayedKey = "";
     var audioUnlocked = false;
     var hasLoadedOnce = false;
+    var activeAdhkar = "";
 
     var fajrAudio = document.getElementById("fajr-audio");
     var regularAudio = document.getElementById("regular-audio");
@@ -238,8 +309,41 @@
     var regularBtn = document.getElementById("regular-btn");
     var audioStatus = document.getElementById("audio-status");
 
+    var adhkarBox = document.getElementById("adhkar-box");
+    var adhkarStatus = document.getElementById("adhkar-status");
+    var morningBtn = document.getElementById("morning-adhkar-btn");
+    var eveningBtn = document.getElementById("evening-adhkar-btn");
+    var ytFrameBox = document.getElementById("yt-adhkar-frame");
+
     function pad2(n) {
       return n < 10 ? "0" + n : "" + n;
+    }
+
+    function stopAdhkar() {
+      ytFrameBox.innerHTML = "";
+      activeAdhkar = "";
+      morningBtn.innerHTML = "Play Morning Adhkar";
+      morningBtn.className = "tv-btn";
+      eveningBtn.innerHTML = "Play Evening Adhkar";
+      eveningBtn.className = "tv-btn";
+      adhkarStatus.innerHTML = "Ready to play — Select Morning or Evening Adhkar";
+    }
+
+    function toggleAdhkar(period) {
+      var wasSame = (activeAdhkar === period);
+      stopAllAudio();
+      stopAdhkar();
+
+      if (!wasSame) {
+        var vidId = (period === "morning") ? MORNING_YT_ID : EVENING_YT_ID;
+        var btn = (period === "morning") ? morningBtn : eveningBtn;
+        ytFrameBox.innerHTML =
+          '<iframe width="200" height="200" src="https://www.youtube.com/embed/' + vidId + '?autoplay=1&rel=0" allow="autoplay; encrypted-media"></iframe>';
+        activeAdhkar = period;
+        btn.innerHTML = (period === "morning") ? "Stop Morning Adhkar" : "Stop Evening Adhkar";
+        btn.className = "tv-btn playing";
+        adhkarStatus.innerHTML = (period === "morning") ? "Playing Morning Adhkar..." : "Playing Evening Adhkar...";
+      }
     }
 
     function unlockAudioSilently() {
@@ -303,6 +407,7 @@
 
     function toggleAudio(type) {
       audioUnlocked = true;
+      stopAdhkar();
       var targetAudio = type === "fajr" ? fajrAudio : regularAudio;
       var targetBtn = type === "fajr" ? fajrBtn : regularBtn;
       var wasPlaying = !targetAudio.paused;
@@ -379,7 +484,7 @@
     }
 
     function loadPrayerTimes() {
-      var directUrl = "https://api.aladhan.com/v1/timingsByCity?city=Dunton%20Green&country=United%20Kingdom&method=15";
+      var directUrl = "https://api.aladhan.com/v1/timings?latitude=51.2981&longitude=0.1686&method=15";
       var proxyUrl = "https://api.allorigins.win/raw?url=" + encodeURIComponent(directUrl);
 
       requestJson(directUrl, applyApiData, function() {
@@ -389,10 +494,32 @@
       });
     }
 
+    function updateAdhkarBoxTheme(now) {
+      var isDaytime = false;
+      if (todayTimings.Fajr && todayTimings.Maghrib) {
+        var fParts = todayTimings.Fajr.split(":");
+        var mParts = todayTimings.Maghrib.split(":");
+        var fajrDate = new Date(now.getFullYear(), now.getMonth(), now.getDate(), parseInt(fParts[0], 10), parseInt(fParts[1], 10), 0);
+        var maghribDate = new Date(now.getFullYear(), now.getMonth(), now.getDate(), parseInt(mParts[0], 10), parseInt(mParts[1], 10), 0);
+        isDaytime = (now >= fajrDate && now < maghribDate);
+      } else {
+        var hr = now.getHours();
+        isDaytime = (hr >= 6 && hr < 17);
+      }
+
+      if (isDaytime) {
+        adhkarBox.className = "adhkar-box";
+      } else {
+        adhkarBox.className = "adhkar-box night-mode";
+      }
+    }
+
     function updateClockAndNextPrayer() {
       var now = new Date();
       var currentHHMM = pad2(now.getHours()) + ":" + pad2(now.getMinutes());
       document.getElementById("clock").innerHTML = currentHHMM;
+
+      updateAdhkarBoxTheme(now);
 
       if (!todayTimings.Fajr) return;
 
@@ -401,6 +528,7 @@
         var triggerKey = now.toDateString() + "-" + prayer;
         if (todayTimings[prayer] === currentHHMM && lastPlayedKey !== triggerKey) {
           lastPlayedKey = triggerKey;
+          stopAdhkar();
           stopAllAudio();
 
           var isFajr = (prayer === "Fajr");
@@ -448,7 +576,7 @@
     }
 
     window.onload = function() {
-      fajrBtn.focus();
+      morningBtn.focus();
       setFallbackDate();
       updateClockAndNextPrayer();
       loadPrayerTimes();
