@@ -221,7 +221,7 @@
       padding: 1.8vh 1.5vw;
       height: 31%;
       border: 3px solid #10b981;
-      background: #0f5c44; /* Green during the day */
+      background: #0f5c44;
       display: -webkit-flex;
       display: flex;
       -webkit-flex-direction: column;
@@ -230,7 +230,7 @@
       justify-content: space-between;
     }
     .adhkar-card.night-mode {
-      background: #051b14; /* Darker at night */
+      background: #051b14;
       border-color: #125440;
     }
 
@@ -413,7 +413,6 @@
   <div class="hidden-yt-container">
     <div id="yt-player-1"></div>
     <div id="yt-player-2"></div>
-    <div id="yt-regular-adhan"></div>
     <div id="yt-adhkar-frame"></div>
   </div>
 
@@ -425,11 +424,9 @@
     </div>
   </footer>
 
-  <!-- Fajr Adhan MP3 -->
+  <!-- Local Adhan Audio Files hosted in your GitHub repo -->
   <audio id="fajr-audio" src="./fajr.mp3" preload="auto"></audio>
-
-  <!-- Backup Regular Adhan MP3 (used automatically if TV blocks YouTube embed) -->
-  <audio id="regular-fallback-audio" src="https://raw.githubusercontent.com/Kiwifu/adhan-mp3/main/Ali_Ibn_Ahmad_Mala_-_HQ_(%D8%B9%D9%84%D9%8A_%D8%A8%D9%86_%D8%A3%D8%AD%D9%85%D8%AF_%D9%85%D9%84%D8%A7).mp3" preload="auto"></audio>
+  <audio id="regular-audio" src="./adhan.mp3" preload="auto"></audio>
 
   <script>
     /* =========================================================================
@@ -442,7 +439,6 @@
     var QURAN_BOX_1_YOUTUBE_ID = "RvWnLV4kP8k"; // <-- ADD YOUR YOUTUBE VIDEO ID FOR SURAH AL-BAQARAH HERE
     var QURAN_BOX_2_YOUTUBE_ID = "pLP-x3JD1tw"; // <-- SURAH AL-KAHF YOUTUBE VIDEO ID
 
-    var REGULAR_ADHAN_YT_ID = "eRqwFHzJrGc";   // <-- REGULAR ADHAN (DHUHR, ASR, MAGHRIB, ISHA)
     var MORNING_ADHKAR_YT_ID = "_zZmKMac8wE";
     var EVENING_ADHKAR_YT_ID = "fQUbhEHetks";
 
@@ -454,15 +450,12 @@
     var audioUnlocked = false;
     var hasLoadedOnce = false;
     var activeAdhkar = "";
-    var isRegularAdhanPlaying = false;
 
     var ytPlayer1 = null;
     var ytPlayer2 = null;
-    var ytAdhanPlayer = null;
-    var ytAdhanFailed = false;
 
     var fajrAudio = document.getElementById("fajr-audio");
-    var regularFallbackAudio = document.getElementById("regular-fallback-audio");
+    var regularAudio = document.getElementById("regular-audio");
 
     var fajrBtn = document.getElementById("fajr-btn");
     var regularBtn = document.getElementById("regular-btn");
@@ -478,7 +471,7 @@
       return n < 10 ? "0" + n : "" + n;
     }
 
-    /* Load YouTube IFrame API */
+    /* Load YouTube IFrame API for Surah Al-Baqarah & Surah Al-Kahf */
     (function loadYouTubeAPI() {
       var tag = document.createElement("script");
       tag.src = "https://www.youtube.com/iframe_api";
@@ -509,27 +502,6 @@
           onStateChange: function(e) { handleQuranState(2, e.data); },
           onError: function() {
             document.getElementById("q2-status").innerHTML = "YouTube embed error — check video ID";
-          }
-        }
-      });
-
-      ytAdhanPlayer = new YT.Player("yt-regular-adhan", {
-        height: "10",
-        width: "10",
-        videoId: REGULAR_ADHAN_YT_ID,
-        playerVars: { autoplay: 0, rel: 0, playsinline: 1 },
-        events: {
-          onStateChange: function(e) {
-            if (e.data === 0) {
-              stopAllAudio();
-              audioStatus.innerHTML = "TV Audio Unlocked — Fajr &amp; Daily Adhans armed";
-            }
-          },
-          onError: function() {
-            ytAdhanFailed = true;
-            if (isRegularAdhanPlaying) {
-              playMediaSafe(regularFallbackAudio, regularBtn, "Stop Regular Adhan", "Playing Regular Adhan (Backup)...");
-            }
           }
         }
       });
@@ -625,10 +597,10 @@
       }
     }
 
-    /* Adhan Audio Controls */
+    /* Local Adhan Audio Controls (./fajr.mp3 & ./adhan.mp3) */
     function unlockAudioSilently() {
       if (audioUnlocked) return;
-      var list = [fajrAudio, regularFallbackAudio];
+      var list = [fajrAudio, regularAudio];
       for (var i = 0; i < list.length; i++) {
         (function(el) {
           el.muted = true;
@@ -661,12 +633,8 @@
       fajrBtn.innerHTML = "Test Fajr Adhan";
       fajrBtn.className = "tv-btn";
 
-      regularFallbackAudio.pause();
-      regularFallbackAudio.currentTime = 0;
-      if (ytAdhanPlayer && ytAdhanPlayer.stopVideo) {
-        ytAdhanPlayer.stopVideo();
-      }
-      isRegularAdhanPlaying = false;
+      regularAudio.pause();
+      regularAudio.currentTime = 0;
       regularBtn.innerHTML = "Test Regular Adhan";
       regularBtn.className = "tv-btn";
     }
@@ -680,7 +648,7 @@
           btn.className = "tv-btn playing";
           audioStatus.innerHTML = statusMsg;
         }).catch(function() {
-          audioStatus.innerHTML = "Could not play audio — check TV volume or connection";
+          audioStatus.innerHTML = "Could not play audio — check file upload or TV volume";
         });
       } else {
         btn.innerHTML = stopLabel;
@@ -689,40 +657,26 @@
       }
     }
 
-    function startRegularAdhan(statusMsg) {
-      isRegularAdhanPlaying = true;
-      if (ytAdhanPlayer && ytAdhanPlayer.playVideo && !ytAdhanFailed) {
-        ytAdhanPlayer.seekTo(0, true);
-        ytAdhanPlayer.playVideo();
-        regularBtn.innerHTML = "Stop Regular Adhan";
-        regularBtn.className = "tv-btn playing";
-        audioStatus.innerHTML = statusMsg;
-      } else {
-        playMediaSafe(regularFallbackAudio, regularBtn, "Stop Regular Adhan", statusMsg);
-      }
-    }
-
     function toggleAudio(type) {
       audioUnlocked = true;
       pauseAllQuran();
       stopAdhkar();
 
-      if (type === "fajr") {
-        var wasFajrPlaying = !fajrAudio.paused;
-        stopAllAudio();
-        if (!wasFajrPlaying) {
-          playMediaSafe(fajrAudio, fajrBtn, "Stop Fajr Adhan", "Playing Fajr Adhan...");
-        } else {
-          audioStatus.innerHTML = "TV Audio Unlocked — Fajr &amp; Daily Adhans armed";
-        }
+      var targetAudio = (type === "fajr") ? fajrAudio : regularAudio;
+      var targetBtn = (type === "fajr") ? fajrBtn : regularBtn;
+      var wasPlaying = !targetAudio.paused;
+
+      stopAllAudio();
+
+      if (!wasPlaying) {
+        playMediaSafe(
+          targetAudio,
+          targetBtn,
+          (type === "fajr") ? "Stop Fajr Adhan" : "Stop Regular Adhan",
+          (type === "fajr") ? "Playing Fajr Adhan..." : "Playing Regular Adhan..."
+        );
       } else {
-        var wasRegPlaying = isRegularAdhanPlaying;
-        stopAllAudio();
-        if (!wasRegPlaying) {
-          startRegularAdhan("Playing Regular Adhan...");
-        } else {
-          audioStatus.innerHTML = "TV Audio Unlocked — Fajr &amp; Daily Adhans armed";
-        }
+        audioStatus.innerHTML = "TV Audio Unlocked — Fajr &amp; Daily Adhans armed";
       }
     }
 
@@ -730,7 +684,7 @@
       stopAllAudio();
       audioStatus.innerHTML = "TV Audio Unlocked — Fajr &amp; Daily Adhans armed";
     };
-    regularFallbackAudio.onended = function() {
+    regularAudio.onended = function() {
       stopAllAudio();
       audioStatus.innerHTML = "TV Audio Unlocked — Fajr &amp; Daily Adhans armed";
     };
@@ -829,11 +783,13 @@
           stopAdhkar();
           stopAllAudio();
 
-          if (prayer === "Fajr") {
-            playMediaSafe(fajrAudio, fajrBtn, "Stop Fajr Adhan", "Time for Fajr — Playing Fajr Adhan");
-          } else {
-            startRegularAdhan("Time for " + prayer + " — Playing Adhan");
-          }
+          var isFajr = (prayer === "Fajr");
+          playMediaSafe(
+            isFajr ? fajrAudio : regularAudio,
+            isFajr ? fajrBtn : regularBtn,
+            isFajr ? "Stop Fajr Adhan" : "Stop Regular Adhan",
+            "Time for " + prayer + " — Playing " + (isFajr ? "Fajr " : "") + "Adhan"
+          );
         }
       }
 
