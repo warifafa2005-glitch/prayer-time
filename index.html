@@ -412,7 +412,6 @@
   <!-- Hidden YouTube Player Containers -->
   <div class="hidden-yt-container">
     <div id="yt-player-1"></div>
-    <div id="yt-player-2"></div>
     <div id="yt-adhkar-frame"></div>
   </div>
 
@@ -424,9 +423,10 @@
     </div>
   </footer>
 
-  <!-- Local Adhan Audio Files hosted in your GitHub repo -->
+  <!-- Audio Files -->
   <audio id="fajr-audio" src="./fajr.mp3" preload="auto"></audio>
   <audio id="regular-audio" src="./adhan.mp3" preload="auto"></audio>
+  <audio id="kahf-audio" src="https://server8.mp3quran.net/afs/018.mp3" preload="auto"></audio>
 
   <script>
     /* =========================================================================
@@ -437,7 +437,6 @@
        2. Replace the value inside QURAN_BOX_1_YOUTUBE_ID below.
        ========================================================================= */
     var QURAN_BOX_1_YOUTUBE_ID = "RvWnLV4kP8k"; // <-- ADD YOUR YOUTUBE VIDEO ID FOR SURAH AL-BAQARAH HERE
-    var QURAN_BOX_2_YOUTUBE_ID = "pLP-x3JD1tw"; // <-- SURAH AL-KAHF YOUTUBE VIDEO ID
 
     var MORNING_ADHKAR_YT_ID = "_zZmKMac8wE";
     var EVENING_ADHKAR_YT_ID = "fQUbhEHetks";
@@ -452,10 +451,10 @@
     var activeAdhkar = "";
 
     var ytPlayer1 = null;
-    var ytPlayer2 = null;
 
     var fajrAudio = document.getElementById("fajr-audio");
     var regularAudio = document.getElementById("regular-audio");
+    var kahfAudio = document.getElementById("kahf-audio");
 
     var fajrBtn = document.getElementById("fajr-btn");
     var regularBtn = document.getElementById("regular-btn");
@@ -471,7 +470,7 @@
       return n < 10 ? "0" + n : "" + n;
     }
 
-    /* Load YouTube IFrame API for Surah Al-Baqarah & Surah Al-Kahf */
+    /* Load YouTube IFrame API for Surah Al-Baqarah (Box 1) */
     (function loadYouTubeAPI() {
       var tag = document.createElement("script");
       tag.src = "https://www.youtube.com/iframe_api";
@@ -486,31 +485,19 @@
         videoId: QURAN_BOX_1_YOUTUBE_ID,
         playerVars: { autoplay: 0, rel: 0, playsinline: 1 },
         events: {
-          onStateChange: function(e) { handleQuranState(1, e.data); },
+          onStateChange: function(e) { handleQuran1State(e.data); },
           onError: function() {
             document.getElementById("q1-status").innerHTML = "YouTube embed error — check video ID";
           }
         }
       });
-
-      ytPlayer2 = new YT.Player("yt-player-2", {
-        height: "10",
-        width: "10",
-        videoId: QURAN_BOX_2_YOUTUBE_ID,
-        playerVars: { autoplay: 0, rel: 0, playsinline: 1 },
-        events: {
-          onStateChange: function(e) { handleQuranState(2, e.data); },
-          onError: function() {
-            document.getElementById("q2-status").innerHTML = "YouTube embed error — check video ID";
-          }
-        }
-      });
     }
 
-    function handleQuranState(boxNum, state) {
-      var card = document.getElementById("quran-card-" + boxNum);
-      var statusEl = document.getElementById("q" + boxNum + "-status");
-      var playBtn = document.getElementById("q" + boxNum + "-play");
+    /* Box 1 (Surah Al-Baqarah) State Handler */
+    function handleQuran1State(state) {
+      var card = document.getElementById("quran-card-1");
+      var statusEl = document.getElementById("q1-status");
+      var playBtn = document.getElementById("q1-play");
 
       if (state === 1) {
         card.className = "media-card active-card";
@@ -530,41 +517,106 @@
       }
     }
 
+    /* Box 2 (Surah Al-Kahf Direct MP3 Stream) State Handlers */
+    kahfAudio.onplay = function() {
+      var card = document.getElementById("quran-card-2");
+      var statusEl = document.getElementById("q2-status");
+      var playBtn = document.getElementById("q2-play");
+      card.className = "media-card active-card";
+      statusEl.innerHTML = "Playing...";
+      playBtn.className = "tv-btn playing";
+      playBtn.innerHTML = "&#9654; Playing";
+    };
+
+    kahfAudio.onpause = function() {
+      var card = document.getElementById("quran-card-2");
+      var statusEl = document.getElementById("q2-status");
+      var playBtn = document.getElementById("q2-play");
+      card.className = "media-card";
+      playBtn.className = "tv-btn";
+      if (kahfAudio.currentTime > 0 && !kahfAudio.ended) {
+        statusEl.innerHTML = "Paused (Press Play to Resume)";
+        playBtn.innerHTML = "&#9654; Resume";
+      } else {
+        statusEl.innerHTML = "Ready";
+        playBtn.innerHTML = "&#9654; Play";
+      }
+    };
+
+    kahfAudio.onended = function() {
+      var card = document.getElementById("quran-card-2");
+      var statusEl = document.getElementById("q2-status");
+      var playBtn = document.getElementById("q2-play");
+      card.className = "media-card";
+      statusEl.innerHTML = "Finished";
+      playBtn.className = "tv-btn";
+      playBtn.innerHTML = "&#9654; Play";
+    };
+
     function pauseAllQuran() {
       if (ytPlayer1 && ytPlayer1.pauseVideo) ytPlayer1.pauseVideo();
-      if (ytPlayer2 && ytPlayer2.pauseVideo) ytPlayer2.pauseVideo();
+      if (!kahfAudio.paused) kahfAudio.pause();
     }
 
     function controlQuran(boxNum, action) {
-      var player = (boxNum === 1) ? ytPlayer1 : ytPlayer2;
-      var otherPlayer = (boxNum === 1) ? ytPlayer2 : ytPlayer1;
-      var card = document.getElementById("quran-card-" + boxNum);
-      var statusEl = document.getElementById("q" + boxNum + "-status");
-      var playBtn = document.getElementById("q" + boxNum + "-play");
-
-      if (!player || !player.playVideo) {
-        statusEl.innerHTML = "Loading player... try again in 2s";
-        return;
-      }
-
       stopAllAudio();
       stopAdhkar();
 
-      if (action === "play") {
-        if (otherPlayer && otherPlayer.pauseVideo) otherPlayer.pauseVideo();
-        player.playVideo();
-      } else if (action === "pause") {
-        player.pauseVideo();
-      } else if (action === "restart") {
-        if (otherPlayer && otherPlayer.pauseVideo) otherPlayer.pauseVideo();
-        player.seekTo(0, true);
-        player.playVideo();
-      } else if (action === "stop") {
-        player.stopVideo();
-        card.className = "media-card";
-        statusEl.innerHTML = "Stopped";
-        playBtn.className = "tv-btn";
-        playBtn.innerHTML = "&#9654; Play";
+      if (boxNum === 1) {
+        var card1 = document.getElementById("quran-card-1");
+        var status1 = document.getElementById("q1-status");
+        var playBtn1 = document.getElementById("q1-play");
+
+        if (!ytPlayer1 || !ytPlayer1.playVideo) {
+          status1.innerHTML = "Loading player... try again in 2s";
+          return;
+        }
+
+        if (action === "play") {
+          if (!kahfAudio.paused) kahfAudio.pause();
+          ytPlayer1.playVideo();
+        } else if (action === "pause") {
+          ytPlayer1.pauseVideo();
+        } else if (action === "restart") {
+          if (!kahfAudio.paused) kahfAudio.pause();
+          ytPlayer1.seekTo(0, true);
+          ytPlayer1.playVideo();
+        } else if (action === "stop") {
+          ytPlayer1.stopVideo();
+          card1.className = "media-card";
+          status1.innerHTML = "Stopped";
+          playBtn1.className = "tv-btn";
+          playBtn1.innerHTML = "&#9654; Play";
+        }
+      } else if (boxNum === 2) {
+        var card2 = document.getElementById("quran-card-2");
+        var status2 = document.getElementById("q2-status");
+        var playBtn2 = document.getElementById("q2-play");
+
+        if (action === "play") {
+          if (ytPlayer1 && ytPlayer1.pauseVideo) ytPlayer1.pauseVideo();
+          kahfAudio.muted = false;
+          var p = kahfAudio.play();
+          if (p && p.catch) {
+            p.catch(function() {
+              status2.innerHTML = "Audio blocked — press OK again";
+            });
+          }
+        } else if (action === "pause") {
+          kahfAudio.pause();
+        } else if (action === "restart") {
+          if (ytPlayer1 && ytPlayer1.pauseVideo) ytPlayer1.pauseVideo();
+          kahfAudio.currentTime = 0;
+          kahfAudio.muted = false;
+          kahfAudio.play();
+        } else if (action === "stop") {
+          kahfAudio.pause();
+          kahfAudio.currentTime = 0;
+          card2.className = "media-card";
+          status2.innerHTML = "Stopped";
+          playBtn2.className = "tv-btn";
+          playBtn2.innerHTML = "&#9654; Play";
+        }
       }
     }
 
@@ -600,7 +652,7 @@
     /* Local Adhan Audio Controls (./fajr.mp3 & ./adhan.mp3) */
     function unlockAudioSilently() {
       if (audioUnlocked) return;
-      var list = [fajrAudio, regularAudio];
+      var list = [fajrAudio, regularAudio, kahfAudio];
       for (var i = 0; i < list.length; i++) {
         (function(el) {
           el.muted = true;
