@@ -18,17 +18,17 @@
       flex-direction: column;
       -webkit-justify-content: space-between;
       justify-content: space-between;
-      padding: 2.5vh 4.5vw;
+      padding: 2vh 3.5vw;
       overflow: hidden;
     }
     .top-credit {
       text-align: center;
-      font-size: 1rem;
+      font-size: 0.95rem;
       font-weight: bold;
-      letter-spacing: 2px;
+      letter-spacing: 2.5px;
       text-transform: uppercase;
       color: #f3d27a;
-      margin-bottom: 1vh;
+      margin-bottom: 0.6vh;
     }
     header {
       display: -webkit-flex;
@@ -38,71 +38,86 @@
       -webkit-align-items: center;
       align-items: center;
       border-bottom: 2px solid #125440;
-      padding-bottom: 2vh;
+      padding-bottom: 1.5vh;
     }
     .location {
-      font-size: 2.3rem;
+      font-size: 2rem;
       font-weight: bold;
       color: #50c878;
     }
     .dates {
-      font-size: 1.25rem;
+      font-size: 1.15rem;
       color: #a7d7c5;
-      margin-top: 4px;
+      margin-top: 3px;
     }
     .clock-box {
       text-align: right;
     }
     #clock {
-      font-size: 4rem;
+      font-size: 3.8rem;
       font-weight: bold;
       color: #ecfdf5;
       line-height: 1;
     }
     #countdown {
-      font-size: 1.25rem;
+      font-size: 1.15rem;
       color: #50c878;
-      margin-top: 4px;
+      margin-top: 3px;
     }
 
-    /* 2x3 Prayer Grid */
-    .prayers-container {
+    /* Main Split Layout: Left = 2x3 Prayers | Right = Quran Ayahs + Adhkar */
+    .main-dashboard {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      -webkit-align-items: stretch;
+      align-items: stretch;
       margin: auto 0;
+      height: 70vh;
       width: 100%;
+    }
+
+    /* Left Column: 2, 2, 2 Prayer Grid */
+    .prayers-column {
+      width: 48%;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
     }
     .prayers-row {
       display: -webkit-flex;
       display: flex;
       -webkit-justify-content: space-between;
       justify-content: space-between;
-      margin-bottom: 2vh;
-    }
-    .prayers-row:last-child {
-      margin-bottom: 0;
+      height: 31%;
     }
     .prayer-card {
-      -webkit-flex: 1;
-      flex: 1;
-      margin: 0 0.8vw;
+      width: 48.5%;
       background: #072b20;
       border: 3px solid #125440;
       border-radius: 16px;
-      padding: 2.4vh 1vw;
+      padding: 1.5vh 1vw;
       text-align: center;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      -webkit-justify-content: center;
+      justify-content: center;
     }
-    .prayer-card:first-child { margin-left: 0; }
-    .prayer-card:last-child { margin-right: 0; }
     .prayer-card.next {
       background: #0d4a38;
       border-color: #10b981;
-      box-shadow: 0 0 24px rgba(16, 185, 129, 0.35);
-      -webkit-transform: scale(1.03);
-      transform: scale(1.03);
+      box-shadow: 0 0 22px rgba(16, 185, 129, 0.35);
     }
     .prayer-name {
-      font-size: 1.55rem;
+      font-size: 1.35rem;
       color: #9ed4c0;
-      margin-bottom: 0.8vh;
+      margin-bottom: 0.4vh;
       text-transform: uppercase;
       letter-spacing: 1px;
     }
@@ -111,7 +126,7 @@
       font-weight: bold;
     }
     .prayer-time {
-      font-size: 3.3rem;
+      font-size: 2.8rem;
       font-weight: bold;
       color: #34d399;
       line-height: 1.05;
@@ -121,12 +136,12 @@
     }
     .next-badge {
       display: inline-block;
-      margin-top: 0.8vh;
-      padding: 3px 14px;
+      margin: 0.5vh auto 0 auto;
+      padding: 2px 12px;
       background: #10b981;
       color: #031711;
       font-weight: bold;
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       border-radius: 20px;
       visibility: hidden;
     }
@@ -134,46 +149,127 @@
       visibility: visible;
     }
 
-    /* Morning & Evening Adhkar Box */
-    .adhkar-box {
+    /* Right Column: Quran Ayahs Box 1, Quran Ayahs Box 2, and Adhkar Box */
+    .media-column {
+      width: 49.5%;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+    }
+    .media-card {
+      background: #072b20;
+      border: 3px solid #125440;
       border-radius: 16px;
-      padding: 1.8vh 2vw;
-      margin-bottom: 1.5vh;
+      padding: 1.8vh 1.5vw;
+      height: 31%;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+    }
+    .media-card.active-card {
+      border-color: #f3d27a;
+      background: #0b3d2e;
+    }
+    .media-header {
       display: -webkit-flex;
       display: flex;
       -webkit-justify-content: space-between;
       justify-content: space-between;
-      -webkit-align-items: center;
-      align-items: center;
-      border: 3px solid #10b981;
-      background: #0f5c44; /* Green during the day */
+      -webkit-align-items: baseline;
+      align-items: baseline;
     }
-    .adhkar-box.night-mode {
-      background: #051b14; /* Darker shade at night */
-      border-color: #125440;
+    .media-tag {
+      font-size: 0.85rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #50c878;
     }
-    .adhkar-title {
-      font-size: 1.65rem;
+    .media-status-pill {
+      font-size: 0.85rem;
+      color: #a7d7c5;
+    }
+    .media-title {
+      font-size: 1.45rem;
       font-weight: bold;
       color: #ecfdf5;
+      margin-top: 2px;
     }
-    .adhkar-sub {
-      font-size: 1rem;
-      color: #a7d7c5;
-      margin-top: 3px;
+    .media-subtitle {
+      font-size: 0.95rem;
+      color: #f3d27a;
+      margin-top: 2px;
     }
-    .adhkar-controls {
+    .controls-row {
       display: -webkit-flex;
       display: flex;
       -webkit-align-items: center;
       align-items: center;
+      margin-top: 0.8vh;
     }
 
-    /* Hidden YouTube Audio Container */
-    #yt-adhkar-frame {
+    /* Adhkar Card (Day = Green, Night = Dark) */
+    .adhkar-card {
+      border-radius: 16px;
+      padding: 1.8vh 1.5vw;
+      height: 31%;
+      border: 3px solid #10b981;
+      background: #0f5c44; /* Green during the day */
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+    }
+    .adhkar-card.night-mode {
+      background: #051b14; /* Darker at night */
+      border-color: #125440;
+    }
+
+    /* Buttons */
+    button.tv-btn {
+      background: #10b981;
+      color: #031711;
+      border: 3px solid transparent;
+      border-radius: 9px;
+      padding: 7px 14px;
+      margin-right: 8px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button.tv-btn:last-child {
+      margin-right: 0;
+    }
+    button.tv-btn:focus {
+      border-color: #ecfdf5;
+      outline: none;
+    }
+    button.tv-btn.playing {
+      background: #f3d27a;
+      color: #031711;
+    }
+    button.tv-btn.secondary {
+      background: #125440;
+      color: #ecfdf5;
+    }
+    button.tv-btn.danger {
+      background: #7f1d1d;
+      color: #fecaca;
+    }
+
+    /* Offscreen YouTube Players */
+    .hidden-yt-container {
       position: fixed;
-      width: 1px;
-      height: 1px;
+      width: 10px;
+      height: 10px;
       left: -9999px;
       top: -9999px;
       opacity: 0;
@@ -188,28 +284,9 @@
       -webkit-align-items: center;
       align-items: center;
       color: #6ea892;
-      font-size: 1rem;
+      font-size: 0.95rem;
       border-top: 2px solid #125440;
-      padding-top: 1.5vh;
-    }
-    button.tv-btn {
-      background: #10b981;
-      color: #031711;
-      border: 3px solid transparent;
-      border-radius: 10px;
-      padding: 9px 18px;
-      margin-left: 10px;
-      font-size: 1rem;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    button.tv-btn:focus {
-      border-color: #ecfdf5;
-      outline: none;
-    }
-    button.tv-btn.playing {
-      background: #f3d27a;
-      color: #031711;
+      padding-top: 1.2vh;
     }
   </style>
 </head>
@@ -228,57 +305,115 @@
     </div>
   </header>
 
-  <main class="prayers-container">
-    <div class="prayers-row">
-      <div class="prayer-card" id="card-Fajr">
-        <div class="prayer-name">Fajr</div>
-        <div class="prayer-time" id="Fajr">--:--</div>
-        <div class="next-badge">NEXT</div>
+  <main class="main-dashboard">
+    <!-- LEFT COLUMN: Prayer Times Stacked 2, 2, 2 -->
+    <section class="prayers-column">
+      <!-- Row 1: Fajr & Sunrise -->
+      <div class="prayers-row">
+        <div class="prayer-card" id="card-Fajr">
+          <div class="prayer-name">Fajr</div>
+          <div class="prayer-time" id="Fajr">--:--</div>
+          <div class="next-badge">NEXT</div>
+        </div>
+        <div class="prayer-card" id="card-Sunrise">
+          <div class="prayer-name">Sunrise</div>
+          <div class="prayer-time" id="Sunrise">--:--</div>
+          <div class="next-badge">NEXT</div>
+        </div>
       </div>
-      <div class="prayer-card" id="card-Sunrise">
-        <div class="prayer-name">Sunrise</div>
-        <div class="prayer-time" id="Sunrise">--:--</div>
-        <div class="next-badge">NEXT</div>
-      </div>
-      <div class="prayer-card" id="card-Dhuhr">
-        <div class="prayer-name">Dhuhr</div>
-        <div class="prayer-time" id="Dhuhr">--:--</div>
-        <div class="next-badge">NEXT</div>
-      </div>
-    </div>
 
-    <div class="prayers-row">
-      <div class="prayer-card" id="card-Asr">
-        <div class="prayer-name">Asr</div>
-        <div class="prayer-time" id="Asr">--:--</div>
-        <div class="next-badge">NEXT</div>
+      <!-- Row 2: Dhuhr & Asr -->
+      <div class="prayers-row">
+        <div class="prayer-card" id="card-Dhuhr">
+          <div class="prayer-name">Dhuhr</div>
+          <div class="prayer-time" id="Dhuhr">--:--</div>
+          <div class="next-badge">NEXT</div>
+        </div>
+        <div class="prayer-card" id="card-Asr">
+          <div class="prayer-name">Asr</div>
+          <div class="prayer-time" id="Asr">--:--</div>
+          <div class="next-badge">NEXT</div>
+        </div>
       </div>
-      <div class="prayer-card" id="card-Maghrib">
-        <div class="prayer-name">Maghrib</div>
-        <div class="prayer-time" id="Maghrib">--:--</div>
-        <div class="next-badge">NEXT</div>
+
+      <!-- Row 3: Maghrib & Isha -->
+      <div class="prayers-row">
+        <div class="prayer-card" id="card-Maghrib">
+          <div class="prayer-name">Maghrib</div>
+          <div class="prayer-time" id="Maghrib">--:--</div>
+          <div class="next-badge">NEXT</div>
+        </div>
+        <div class="prayer-card" id="card-Isha">
+          <div class="prayer-name">Isha</div>
+          <div class="prayer-time" id="Isha">--:--</div>
+          <div class="next-badge">NEXT</div>
+        </div>
       </div>
-      <div class="prayer-card" id="card-Isha">
-        <div class="prayer-name">Isha</div>
-        <div class="prayer-time" id="Isha">--:--</div>
-        <div class="next-badge">NEXT</div>
+    </section>
+
+    <!-- RIGHT COLUMN: Quran Ayahs (2 Boxes) + Morning & Evening Adhkar -->
+    <section class="media-column">
+
+      <!-- QURAN AYAHS BOX 1: Surah Al-Baqarah -->
+      <div class="media-card" id="quran-card-1">
+        <div>
+          <div class="media-header">
+            <span class="media-tag">Quran Ayahs</span>
+            <span class="media-status-pill" id="q1-status">Ready</span>
+          </div>
+          <div class="media-title">Surah Al-Baqarah</div>
+          <div class="media-subtitle">Read by your children</div>
+        </div>
+        <div class="controls-row">
+          <button class="tv-btn" id="q1-play" onclick="controlQuran(1, 'play')">&#9654; Play</button>
+          <button class="tv-btn secondary" id="q1-pause" onclick="controlQuran(1, 'pause')">&#10074;&#10074; Pause</button>
+          <button class="tv-btn secondary" id="q1-restart" onclick="controlQuran(1, 'restart')">&#8634; Restart</button>
+          <button class="tv-btn danger" id="q1-stop" onclick="controlQuran(1, 'stop')">&#9632; End</button>
+        </div>
       </div>
-    </div>
+
+      <!-- QURAN AYAHS BOX 2: Surah Al-Kahf -->
+      <div class="media-card" id="quran-card-2">
+        <div>
+          <div class="media-header">
+            <span class="media-tag">Quran Ayahs</span>
+            <span class="media-status-pill" id="q2-status">Ready</span>
+          </div>
+          <div class="media-title">Surah Al-Kahf</div>
+        </div>
+        <div class="controls-row">
+          <button class="tv-btn" id="q2-play" onclick="controlQuran(2, 'play')">&#9654; Play</button>
+          <button class="tv-btn secondary" id="q2-pause" onclick="controlQuran(2, 'pause')">&#10074;&#10074; Pause</button>
+          <button class="tv-btn secondary" id="q2-restart" onclick="controlQuran(2, 'restart')">&#8634; Restart</button>
+          <button class="tv-btn danger" id="q2-stop" onclick="controlQuran(2, 'stop')">&#9632; End</button>
+        </div>
+      </div>
+
+      <!-- MORNING AND EVENING ADHKAR BOX -->
+      <div class="adhkar-card" id="adhkar-box">
+        <div>
+          <div class="media-header">
+            <span class="media-tag">Daily Remembrance</span>
+            <span class="media-status-pill" id="adhkar-status">Ready</span>
+          </div>
+          <div class="media-title">Morning and Evening Adhkar</div>
+        </div>
+        <div class="controls-row">
+          <button class="tv-btn" id="morning-adhkar-btn" onclick="toggleAdhkar('morning')">&#9654; Morning Adhkar</button>
+          <button class="tv-btn" id="evening-adhkar-btn" onclick="toggleAdhkar('evening')">&#9654; Evening Adhkar</button>
+          <button class="tv-btn danger" id="stop-adhkar-btn" onclick="stopAdhkar()">&#9632; End</button>
+        </div>
+      </div>
+
+    </section>
   </main>
 
-  <!-- Al-Adhkar Box (Green during day, darker at night) -->
-  <section class="adhkar-box" id="adhkar-box">
-    <div>
-      <div class="adhkar-title">Morning and Evening Adhkar</div>
-      <div class="adhkar-sub" id="adhkar-status">Ready to play — Select Morning or Evening Adhkar</div>
-    </div>
-    <div class="adhkar-controls">
-      <button class="tv-btn" id="morning-adhkar-btn" onclick="toggleAdhkar('morning')">Play Morning Adhkar</button>
-      <button class="tv-btn" id="evening-adhkar-btn" onclick="toggleAdhkar('evening')">Play Evening Adhkar</button>
-    </div>
-  </section>
-
-  <div id="yt-adhkar-frame"></div>
+  <!-- Hidden YouTube Player Containers -->
+  <div class="hidden-yt-container">
+    <div id="yt-player-1"></div>
+    <div id="yt-player-2"></div>
+    <div id="yt-adhkar-frame"></div>
+  </div>
 
   <footer>
     <span id="audio-status">Auto-Adhan Ready (Press any remote button once if TV mutes it)</span>
@@ -288,20 +423,36 @@
     </div>
   </footer>
 
+  <!-- Adhan Audio Files -->
   <audio id="fajr-audio" src="./fajr.mp3" preload="auto"></audio>
   <audio id="regular-audio" src="https://raw.githubusercontent.com/Kiwifu/adhan-mp3/main/Ali_Ibn_Ahmad_Mala_-_HQ_(%D8%B9%D9%84%D9%8A_%D8%A8%D9%86_%D8%A3%D8%AD%D9%85%D8%AF_%D9%85%D9%84%D8%A7).mp3" preload="auto"></audio>
 
   <script>
+    /* =========================================================================
+       YOUTUBE LINKS CONFIGURATION
+       To change the YouTube link for Box 1 (Surah Al-Baqarah) later:
+       1. Copy the 11-character video ID from your YouTube link
+          (for example, in https://youtu.be/RvWnLV4kP8k the ID is RvWnLV4kP8k)
+       2. Replace the value inside QURAN_BOX_1_YOUTUBE_ID below.
+       ========================================================================= */
+    var QURAN_BOX_1_YOUTUBE_ID = "RvWnLV4kP8k"; // <-- ADD YOUR YOUTUBE VIDEO ID FOR SURAH AL-BAQARAH HERE
+    var QURAN_BOX_2_YOUTUBE_ID = "pLP-x3JD1tw"; // <-- SURAH AL-KAHF YOUTUBE VIDEO ID
+
+    var MORNING_ADHKAR_YT_ID = "_zZmKMac8wE";
+    var EVENING_ADHKAR_YT_ID = "fQUbhEHetks";
+
     var PRAYER_LIST = ["Fajr", "Sunrise", "Dhuhr", "Asr", "Maghrib", "Isha"];
     var ADHAN_PRAYERS = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"];
-    var MORNING_YT_ID = "_zZmKMac8wE";
-    var EVENING_YT_ID = "fQUbhEHetks";
 
     var todayTimings = {};
     var lastPlayedKey = "";
     var audioUnlocked = false;
     var hasLoadedOnce = false;
     var activeAdhkar = "";
+
+    var ytPlayer1 = null;
+    var ytPlayer2 = null;
+    var ytApiReady = false;
 
     var fajrAudio = document.getElementById("fajr-audio");
     var regularAudio = document.getElementById("regular-audio");
@@ -319,33 +470,128 @@
       return n < 10 ? "0" + n : "" + n;
     }
 
+    /* Load YouTube IFrame API for Play / Pause (Resume) / Restart / End */
+    (function loadYouTubeAPI() {
+      var tag = document.createElement("script");
+      tag.src = "https://www.youtube.com/iframe_api";
+      var firstScriptTag = document.getElementsByTagName("script")[0];
+      firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+    })();
+
+    function onYouTubeIframeAPIReady() {
+      ytApiReady = true;
+      ytPlayer1 = new YT.Player("yt-player-1", {
+        height: "10",
+        width: "10",
+        videoId: QURAN_BOX_1_YOUTUBE_ID,
+        playerVars: { autoplay: 0, rel: 0, playsinline: 1 },
+        events: {
+          onStateChange: function(e) { handleQuranState(1, e.data); }
+        }
+      });
+
+      ytPlayer2 = new YT.Player("yt-player-2", {
+        height: "10",
+        width: "10",
+        videoId: QURAN_BOX_2_YOUTUBE_ID,
+        playerVars: { autoplay: 0, rel: 0, playsinline: 1 },
+        events: {
+          onStateChange: function(e) { handleQuranState(2, e.data); }
+        }
+      });
+    }
+
+    function handleQuranState(boxNum, state) {
+      var card = document.getElementById("quran-card-" + boxNum);
+      var statusEl = document.getElementById("q" + boxNum + "-status");
+      var playBtn = document.getElementById("q" + boxNum + "-play");
+
+      if (state === 1) { // Playing
+        card.className = "media-card active-card";
+        statusEl.innerHTML = "Playing...";
+        playBtn.className = "tv-btn playing";
+        playBtn.innerHTML = "&#9654; Playing";
+      } else if (state === 2) { // Paused (holds exact timestamp)
+        card.className = "media-card";
+        statusEl.innerHTML = "Paused (Press Play to Resume)";
+        playBtn.className = "tv-btn";
+        playBtn.innerHTML = "&#9654; Resume";
+      } else if (state === 0) { // Ended
+        card.className = "media-card";
+        statusEl.innerHTML = "Finished";
+        playBtn.className = "tv-btn";
+        playBtn.innerHTML = "&#9654; Play";
+      }
+    }
+
+    function pauseAllQuran() {
+      if (ytPlayer1 && ytPlayer1.pauseVideo) ytPlayer1.pauseVideo();
+      if (ytPlayer2 && ytPlayer2.pauseVideo) ytPlayer2.pauseVideo();
+    }
+
+    function controlQuran(boxNum, action) {
+      var player = (boxNum === 1) ? ytPlayer1 : ytPlayer2;
+      var otherPlayer = (boxNum === 1) ? ytPlayer2 : ytPlayer1;
+      var card = document.getElementById("quran-card-" + boxNum);
+      var statusEl = document.getElementById("q" + boxNum + "-status");
+      var playBtn = document.getElementById("q" + boxNum + "-play");
+
+      if (!player || !player.playVideo) {
+        statusEl.innerHTML = "Loading player... try again in 2s";
+        return;
+      }
+
+      stopAllAudio();
+      stopAdhkar();
+
+      if (action === "play") {
+        if (otherPlayer && otherPlayer.pauseVideo) otherPlayer.pauseVideo();
+        player.playVideo();
+      } else if (action === "pause") {
+        player.pauseVideo();
+      } else if (action === "restart") {
+        if (otherPlayer && otherPlayer.pauseVideo) otherPlayer.pauseVideo();
+        player.seekTo(0, true);
+        player.playVideo();
+      } else if (action === "stop") {
+        player.stopVideo();
+        card.className = "media-card";
+        statusEl.innerHTML = "Stopped";
+        playBtn.className = "tv-btn";
+        playBtn.innerHTML = "&#9654; Play";
+      }
+    }
+
+    /* Adhkar Controls */
     function stopAdhkar() {
       ytFrameBox.innerHTML = "";
       activeAdhkar = "";
-      morningBtn.innerHTML = "Play Morning Adhkar";
+      morningBtn.innerHTML = "&#9654; Morning Adhkar";
       morningBtn.className = "tv-btn";
-      eveningBtn.innerHTML = "Play Evening Adhkar";
+      eveningBtn.innerHTML = "&#9654; Evening Adhkar";
       eveningBtn.className = "tv-btn";
-      adhkarStatus.innerHTML = "Ready to play — Select Morning or Evening Adhkar";
+      adhkarStatus.innerHTML = "Ready";
     }
 
     function toggleAdhkar(period) {
       var wasSame = (activeAdhkar === period);
       stopAllAudio();
+      pauseAllQuran();
       stopAdhkar();
 
       if (!wasSame) {
-        var vidId = (period === "morning") ? MORNING_YT_ID : EVENING_YT_ID;
+        var vidId = (period === "morning") ? MORNING_ADHKAR_YT_ID : EVENING_ADHKAR_YT_ID;
         var btn = (period === "morning") ? morningBtn : eveningBtn;
         ytFrameBox.innerHTML =
-          '<iframe width="200" height="200" src="https://www.youtube.com/embed/' + vidId + '?autoplay=1&rel=0" allow="autoplay; encrypted-media"></iframe>';
+          '<iframe width="10" height="10" src="https://www.youtube.com/embed/' + vidId + '?autoplay=1&rel=0" allow="autoplay; encrypted-media"></iframe>';
         activeAdhkar = period;
-        btn.innerHTML = (period === "morning") ? "Stop Morning Adhkar" : "Stop Evening Adhkar";
+        btn.innerHTML = (period === "morning") ? "&#9654; Playing Morning" : "&#9654; Playing Evening";
         btn.className = "tv-btn playing";
-        adhkarStatus.innerHTML = (period === "morning") ? "Playing Morning Adhkar..." : "Playing Evening Adhkar...";
+        adhkarStatus.innerHTML = (period === "morning") ? "Playing Morning Adhkar" : "Playing Evening Adhkar";
       }
     }
 
+    /* Adhan Audio Controls */
     function unlockAudioSilently() {
       if (audioUnlocked) return;
       var list = [fajrAudio, regularAudio];
@@ -407,6 +653,7 @@
 
     function toggleAudio(type) {
       audioUnlocked = true;
+      pauseAllQuran();
       stopAdhkar();
       var targetAudio = type === "fajr" ? fajrAudio : regularAudio;
       var targetBtn = type === "fajr" ? fajrBtn : regularBtn;
@@ -435,6 +682,7 @@
       audioStatus.innerHTML = "TV Audio Unlocked — Fajr &amp; Daily Adhans armed";
     };
 
+    /* Prayer Times Loader (Dunton Green Coordinates + Method 15) */
     function setFallbackDate() {
       var now = new Date();
       var days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
@@ -507,11 +755,7 @@
         isDaytime = (hr >= 6 && hr < 17);
       }
 
-      if (isDaytime) {
-        adhkarBox.className = "adhkar-box";
-      } else {
-        adhkarBox.className = "adhkar-box night-mode";
-      }
+      adhkarBox.className = isDaytime ? "adhkar-card" : "adhkar-card night-mode";
     }
 
     function updateClockAndNextPrayer() {
@@ -528,6 +772,7 @@
         var triggerKey = now.toDateString() + "-" + prayer;
         if (todayTimings[prayer] === currentHHMM && lastPlayedKey !== triggerKey) {
           lastPlayedKey = triggerKey;
+          pauseAllQuran();
           stopAdhkar();
           stopAllAudio();
 
@@ -576,7 +821,7 @@
     }
 
     window.onload = function() {
-      morningBtn.focus();
+      document.getElementById("q1-play").focus();
       setFallbackDate();
       updateClockAndNextPrayer();
       loadPrayerTimes();
